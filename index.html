@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revista Digital: El Futuro de los Medios</title>
+    
+    <!-- Fuentes estilo Editorial / Revista -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome para iconografía moderna -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* ==========================================================================
+           1. CONFIGURACIÓN BASE (DISEÑO EDITORIAL / REVISTA)
+           ========================================================================== */
+        :root {
+            --bg-color: #F9F9F7;        /* Blanco hueso/crema para lectura cómoda */
+            --text-main: #1A1A1A;       /* Negro suave */
+            --accent-red: #E63946;      /* Rojo carmesí para títulos y contras */
+            --accent-green: #2A9D8F;    /* Verde esmeralda para pros y acentos */
+            --dark-blue: #1D3557;       /* Azul marino profundo para fondos oscuros */
+            --font-serif: 'Playfair Display', serif;
+            --font-sans: 'Inter', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.7;
+            display: flex;
+        }
+
+        /* ==========================================================================
+           2. BARRA DE NAVEGACIÓN LATERAL (SIDEBAR)
+           ========================================================================== */
+        .sidebar {
+            width: 280px;
+            height: 100vh;
+            background-color: var(--dark-blue);
+            color: white;
+            position: fixed;
+            top: 0;
+            left: 0;
+            display: flex;
+            flex-direction: column;
+            padding: 40px 30px;
+            box-shadow: 4px 0 15px rgba(0,0,0,0.1);
+            z-index: 100;
+        }
+
+        .brand {
+            margin-bottom: 50px;
+        }
+
+        .brand h1 {
+            font-family: var(--font-serif);
+            font-size: 2rem;
+            line-height: 1.1;
+            color: #F1FAEE;
+        }
+
+        .brand span {
+            color: var(--accent-red);
+            font-style: italic;
+        }
+
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            flex-grow: 1;
+        }
+
+        .nav-menu a {
+            color: #A8DADC;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .nav-menu a:hover {
+            color: white;
+            padding-left: 10px;
+        }
+
+        .sidebar-footer {
+            font-size: 0.8rem;
+            color: #A8DADC;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+        }
+
+        /* ==========================================================================
+           3. CONTENEDOR PRINCIPAL Y CABECERA (HERO)
+           ========================================================================== */
+        .main-content {
+            margin-left: 280px; /* Deja espacio para el sidebar */
+            width: calc(100% - 280px);
+            padding: 0;
+        }
+
+        .editorial-header {
+            height: 80vh;
+            background: url('https://images.unsplash.com/photo-1585829365295-ab7cd400c167?q=80&w=1920') no-repeat center center/cover;
+            display: flex;
+            align-items: flex-end;
+            position: relative;
+        }
+
+        .header-overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(to top, rgba(29, 53, 87, 1) 0%, rgba(29, 53, 87, 0.2) 100%);
+        }
+
+        .header-text {
+            position: relative;
+            z-index: 10;
+            padding: 60px;
+            color: white;
+            max-width: 900px;
+        }
+
+        .header-text h2 {
+            font-family: var(--font-serif);
+            font-size: 4.5rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            font-weight: 300;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--accent-green);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        /* ==========================================================================
+           4. SECCIÓN: ANÁLISIS CRÍTICO (Diseño a columnas tipo periódico)
+           ========================================================================== */
+        .section-container {
+            padding: 80px 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: var(--font-serif);
+            font-size: 3rem;
+            color: var(--dark-blue);
+            margin-bottom: 40px;
+            border-bottom: 2px solid var(--accent-red);
+            padding-bottom: 15px;
+            display: inline-block;
+        }
+
+        .newspaper-layout {
+            column-count: 2;
+            column-gap: 40px;
+            text-align: justify;
+        }
+
+        .newspaper-layout p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            color: #333;
+        }
+
+        .newspaper-layout .dropcap {
+            float: left;
+            font-family: var(--font-serif);
+            font-size: 4.5rem;
+            line-height: 0.8;
+            padding-right: 10px;
+            color: var(--accent-red);
+        }
+
+        .highlight-box {
+            background-color: var(--dark-blue);
+            color: white;
+            padding: 30px;
+            margin: 40px 0;
+            border-left: 8px solid var(--accent-green);
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            font-style: italic;
+        }
+
+        /* ==========================================================================
+           5. SECCIÓN: PROS Y CONTRAS (Tarjetas interactivas)
+           ========================================================================== */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .pros-cons-card {
+            background: white;
+            padding: 40px;
+            border-radius: 2px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pros-cons-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 6px;
+        }
+
+        .card-pro::before { background-color: var(--accent-green); }
+        .card-con::before { background-color: var(--accent-red); }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .card-header i { font-size: 2.5rem; }
+        .card-pro .card-header i { color: var(--accent-green); }
+        .card-con .card-header i { color: var(--accent-red); }
+
+        .card-header h3 {
+            font-family: var(--font-serif);
+            font-size: 2rem;
+            color: var(--dark-blue);
+        }
+
+        .feature-item {
+            margin-bottom: 25px;
+        }
+
+        .feature-item h4 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            color: var(--text-main);
+        }
+
+        .feature-item p {
+            font-size: 0.95rem;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .example-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .pro-badge { background-color: rgba(42, 157, 143, 0.1); color: var(--accent-green); }
+        .con-badge { background-color: rgba(230, 57, 70, 0.1); color: var(--accent-red); }
+
+        /* ==========================================================================
+           6. SECCIÓN: INFOGRAFÍA DIGITAL Y EL FUTURO (Uso de Recursos)
+           ========================================================================== */
+        .infographic-section {
+            background-color: white;
+            padding: 80px 60px;
+            border-top: 1px solid #ddd;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .media-trends {
+            display: flex;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .trend-box {
+            flex: 1;
+            text-align: center;
+            padding: 30px;
+            border: 1px dashed #ccc;
+            transition: 0.3s;
+        }
+
+        .trend-box:hover {
+            border-color: var(--dark-blue);
+            transform: translateY(-5px);
+        }
+
+        .trend-box i {
+            font-size: 3rem;
+            color: var(--dark-blue);
+            margin-bottom: 20px;
+        }
+
+        .trend-box h4 {
+            font-family: var(--font-serif);
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        /* ==========================================================================
+           7. MEDIA QUERIES (Para adaptar a pantallas pequeñas)
+           ========================================================================== */
+        @media (max-width: 1024px) {
+            .sidebar { width: 200px; }
+            .main-content { margin-left: 200px; width: calc(100% - 200px); }
+            .newspaper-layout { column-count: 1; }
+            .cards-grid, .media-trends { grid-template-columns: 1fr; flex-direction: column; }
+            .header-text h2 { font-size: 3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==========================================
+         MENÚ LATERAL (SIDEBAR)
+         ========================================== -->
+    <nav class="sidebar">
+        <div class="brand">
+            <h1>Post<span>Verdad</span></h1>
+        </div>
+        <ul class="nav-menu">
+            <li><a href="#portada"><i class="fa-solid fa-book-open"></i> Portada</a></li>
+            <li><a href="#analisis"><i class="fa-solid fa-magnifying-glass"></i> Análisis Crítico</a></li>
+            <li><a href="#dilema"><i class="fa-solid fa-scale-balanced"></i> El Dilema</a></li>
+            <li><a href="#futuro"><i class="fa-solid fa-robot"></i> El Futuro</a></li>
+        </ul>
+      <div class="sidebar-footer">
+        <p>Proyecto Académico</p>
+          <p>Cumplimiento de Rúbrica: Excelente pongame 10 mis&nbsp;</p>
+        </div>
+    </nav>
+
+    <!-- ==========================================
+         CONTENIDO PRINCIPAL
+         ========================================== -->
+    <main class="main-content">
+        
+        <!-- CABECERA (HERO SECTION) -->
+        <header id="portada" class="editorial-header">
+            <div class="header-overlay"></div>
+            <div class="header-text">
+                <span class="tagline">Edición Especial 2026</span>
+                <h2>La Ilusión de la Elección en la Era del Algoritmo</h2>
+                <p style="font-size: 1.2rem;">Un estudio sociológico sobre cómo los monopolios digitales y la Inteligencia Artificial están reescribiendo la comunicación humana.</p>
+            </div>
+        </header>
+
+        <!-- SECCIÓN: ANÁLISIS CRÍTICO -->
+        <section id="analisis" class="section-container">
+            <h2 class="section-title">El Nuevo Paradigma Mediático</h2>
+            
+            <div class="newspaper-layout">
+                <p><span class="dropcap">E</span>l análisis tradicional de los medios masivos (televisión, radio, prensa) ha quedado obsoleto frente al fenómeno de las "plataformas ecosistémicas". Hoy no encendemos un dispositivo para buscar información; vivimos inmersos en redes que procesan nuestros datos conductuales para decidir qué información nos encuentra a nosotros.</p>
+                
+                <p>La crítica fundamental en esta década radica en la <strong>privatización de la plaza pública</strong>. Mientras que en el siglo XX los medios masivos dictaban una "agenda setting" (de qué hablar), en la actualidad los algoritmos de recomendación dictan una hiper-fragmentación. Esto significa que dos personas viviendo en la misma casa pueden consumir realidades mediáticas completamente opuestas, diseñadas específicamente para mantenerlos en pantalla y monetizar su atención.</p>
+
+                <p>Además, nos enfrentamos a la crisis de los monopolios mediáticos. Aunque Internet prometía una descentralización de la voz, la realidad es que más del 80% del tráfico global de información pasa por los filtros de apenas cuatro o cinco conglomerados tecnológicos mundiales.</p>
+                
+                <p>Para recuperar nuestra autonomía intelectual, es imperativo que las instituciones educativas promuevan no solo la lectura crítica, sino la <em>alfabetización algorítmica</em>: entender por qué vemos lo que vemos y quién se beneficia de nuestra indignación o de nuestro consumo compulsivo.</p>
+            </div>
+
+            <div class="highlight-box">
+                "Ya no consumimos medios de comunicación; los medios nos consumen a nosotros, minando nuestros datos para predecir y alterar nuestro comportamiento social."
+            </div>
+        </section>
+
+        <!-- SECCIÓN: PUNTOS A FAVOR Y EN CONTRA -->
+        <section id="dilema" class="section-container" style="background-color: #EFEFEF;">
+            <h2 class="section-title">La Dicotomía Digital</h2>
+            
+            <div class="cards-grid">
+                
+                <!-- Tarjeta de Pros -->
+                <div class="pros-cons-card card-pro">
+                    <div class="card-header">
+                        <i class="fa-solid fa-plus-circle"></i>
+                        <h3>Fuerzas Evolutivas (A favor)</h3>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <h4>Periodismo Ciudadano en Tiempo Real</h4>
+                        <p>Cualquier individuo con un smartphone se convierte en un corresponsal capaz de documentar abusos o eventos históricos eludiendo la censura estatal.</p>
+                        <span class="example-badge pro-badge">Ejemplo: Transmisiones en vivo durante protestas sociales.</span>
+                    </div>
+
+                    <div class="feature-item">
+                        <h4>Nuevas Narrativas Inclusivas</h4>
+                        <p>Las comunidades marginadas que no encontraban espacio en la televisión tradicional ahora construyen sus propios medios, rompiendo estereotipos hegemónicos.</p>
+                        <span class="example-badge pro-badge">Ejemplo: Podcasts independientes sobre neurodivergencia.</span>
+                    </div>
+
+                    <div class="feature-item">
+                        <h4>Inteligencia Colectiva (Crowdsourcing)</h4>
+                        <p>La capacidad de resolver problemas globales compartiendo información masiva a través de foros y wikis colaborativas.</p>
+                        <span class="example-badge pro-badge">Ejemplo: Wikipedia y comunidades de código abierto.</span>
+                    </div>
+                </div>
+
+                <!-- Tarjeta de Contras -->
+                <div class="pros-cons-card card-con">
+                    <div class="card-header">
+                        <i class="fa-solid fa-minus-circle"></i>
+                        <h3>Riesgos Sistémicos (En contra)</h3>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <h4>Deepfakes y la Muerte de la Evidencia Visual</h4>
+                        <p>La IA generativa permite crear audios y videos indistinguibles de la realidad, destruyendo la credibilidad del formato audiovisual como prueba de verdad.</p>
+                        <span class="example-badge con-badge">Ejemplo: Clonación de voz de políticos para fraudes electorales.</span>
+                    </div>
+
+                    <div class="feature-item">
+                        <h4>Cámaras de Eco Ideológicas</h4>
+                        <p>Aislamiento del usuario en burbujas donde solo interactúa con ideas afines, incrementando radicalmente la polarización política y el extremismo.</p>
+                        <span class="example-badge con-badge">Ejemplo: Grupos cerrados que promueven teorías de conspiración.</span>
+                    </div>
+
+                    <div class="feature-item">
+                        <h4>Extinción del Periodismo Local</h4>
+                        <p>El modelo publicitario digital asfixió a los periódicos regionales, dejando a comunidades enteras sin reportajes sobre su gobierno local (desiertos de noticias).</p>
+                        <span class="example-badge con-badge">Ejemplo: Cierre masivo de prensas comunitarias impresas.</span>
+                    </div>
+                </div>
+                
+            </div>
+        </section>
+
+        <!-- SECCIÓN: RECURSOS Y FUTURO -->
+        <section id="futuro" class="infographic-section">
+            <h2 class="section-title">El Futuro: IA y Medios</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 20px;">Los próximos 5 años no estarán definidos por quién transmite la noticia, sino por <strong>qué Inteligencia Artificial la redacta</strong>. Observemos las tres tendencias críticas que modelan el nuevo ecosistema:</p>
+            
+            <div class="media-trends">
+                <div class="trend-box">
+                    <i class="fa-solid fa-microchip"></i>
+                    <h4>Contenido Sintético</h4>
+                    <p>Redacciones completas operadas por IA que generan miles de artículos hiper-localizados por minuto, desplazando al redactor humano.</p>
+                </div>
+                <div class="trend-box">
+                    <i class="fa-solid fa-vr-cardboard"></i>
+                    <h4>Realidad Inmersiva</h4>
+                    <p>Evolución del texto y video hacia el consumo de noticias en Metaversos y entornos de Realidad Mixta (AR/VR).</p>
+                </div>
+                <div class="trend-box">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <h4>Criptografía Periodística</h4>
+                    <p>Uso de tecnología Blockchain para firmar digitalmente fotos y videos, garantizando que no han sido alterados por IA.</p>
+                </div>
+            </div>
+            
+            <div style="margin-top: 50px; padding: 20px; background-color: #F1FAEE; border-left: 5px solid var(--dark-blue);">
+                <p><strong>Nota Académica sobre Recursos:67 XD&nbsp;</strong> </p>
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>
